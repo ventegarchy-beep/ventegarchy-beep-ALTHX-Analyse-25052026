@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THX Pharma (ALTHX) — Analyse Boursière — 25/05/2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #04060f;
+  --surface:  #080c18;
+  --surface2: #0d1226;
+  --border:   #131a30;
+  --heading:  #eef0ff;
+  --text:     #b8bde0;
+  --muted:    #7c85b0;
+  --accent:   #818cf8;
+  --accent2:  #a5b4fc;
+  --green:    #10b981;
+  --orange:   #fb923c;
+  --red:      #f43f5e;
+  --yellow:   #fbbf24;
+  --ag:       rgba(16,185,129,.12);
+  --aw:       rgba(251,191,36,.10);
+  --ab:       rgba(129,140,248,.12);
+  --ar:       rgba(244,63,94,.12);
+  --ao:       rgba(251,146,60,.10);
+}
+html { overflow-x: hidden; scroll-behavior: smooth; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Exo 2', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+.wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px 60px;
+}
+
+/* ——— HERO ——— */
+.hero {
+  position: relative;
+  background: linear-gradient(135deg, #080c18 0%, #0a0e1f 50%, #060912 100%);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 40px 40px 36px;
+  margin: 32px 0 28px;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 90% 10%, rgba(129,140,248,.10) 0%, transparent 60%),
+              radial-gradient(ellipse 50% 40% at 10% 80%, rgba(129,140,248,.06) 0%, transparent 50%);
+  pointer-events: none;
+}
+.hero-badge {
+  display: inline-block;
+  background: rgba(129,140,248,.15);
+  border: 1px solid rgba(129,140,248,.35);
+  color: var(--accent2);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 16px;
+}
+.hero-title {
+  font-size: clamp(24px, 4vw, 34px);
+  font-weight: 700;
+  color: var(--heading);
+  letter-spacing: -.02em;
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+.hero-title span { color: var(--accent2); }
+.hero-tagline {
+  color: var(--muted);
+  font-size: 13.5px;
+  margin-bottom: 22px;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-bottom: 26px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--border);
+}
+.hero-meta strong { color: var(--text); }
+.hero-meta .cours {
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--accent2);
+  font-size: 20px;
+  font-weight: 700;
+}
+.hero-meta .var-pos { color: var(--green); }
+
+/* Bandeau CT/MT/LT */
+.tml-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+.tml-badge {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 16px;
+  background: var(--surface2);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.tml-badge .tml-dot { width: 9px; height: 9px; border-radius: 50%; }
+.tml-badge .dot-g { background: var(--green); box-shadow: 0 0 6px var(--green); }
+.tml-badge .dot-y { background: var(--yellow); }
+.tml-badge .dot-r { background: var(--red); }
+.tml-badge .tml-hor { color: var(--muted); font-weight: 500; margin-right: 2px; }
+.tml-badge .tml-sig { color: var(--heading); }
+
+/* Conviction */
+.conviction-hero {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(251,146,60,.10);
+  border: 1px solid rgba(251,146,60,.30);
+  border-radius: 10px;
+  padding: 10px 22px;
+}
+.conviction-hero .conv-star { font-size: 16px; }
+.conviction-hero .conv-label { color: var(--muted); font-size: 12.5px; }
+.conviction-hero .conv-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--orange);
+}
+.disclaimer { font-size: 11px; color: var(--muted); margin-top: 18px; opacity: .7; }
+
+/* ——— ALERTES ——— */
+.alert {
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 10px;
+  font-size: 13.5px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  border: 1px solid transparent;
+}
+.alert .ico { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+.alert strong { color: var(--heading); }
+.ag { background: var(--ag); border-color: rgba(16,185,129,.25); }
+.aw { background: var(--aw); border-color: rgba(251,191,36,.25); }
+.ab { background: var(--ab); border-color: rgba(129,140,248,.25); }
+.ar { background: var(--ar); border-color: rgba(244,63,94,.25); }
+.ao { background: var(--ao); border-color: rgba(251,146,60,.25); }
+
+/* ——— RÉGIME MARCHÉ ——— */
+.regime-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.regime-table th {
+  background: var(--surface2);
+  color: var(--accent2);
+  padding: 10px 14px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 11.5px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.regime-table td { padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.regime-table tr:last-child td { border-bottom: none; }
+.regime-table tr:nth-child(even) td { background: rgba(13,18,38,.5); }
+.tag-hausse { background: rgba(16,185,129,.15); color: var(--green); border-radius: 4px; padding: 2px 8px; font-size: 11px; font-weight: 600; }
+.tag-range  { background: rgba(251,191,36,.12); color: var(--yellow); border-radius: 4px; padding: 2px 8px; font-size: 11px; font-weight: 600; }
+.tag-rebond { background: rgba(129,140,248,.13); color: var(--accent2); border-radius: 4px; padding: 2px 8px; font-size: 11px; font-weight: 600; }
+
+/* ——— SECTIONS ——— */
+.section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 28px 28px 24px;
+  margin-bottom: 20px;
+}
+.section-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--heading);
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-title .ico { font-size: 18px; }
+.section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, var(--border), transparent);
+  margin-left: 10px;
+}
+
+/* ——— KPI GRID ——— */
+.kg {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+  gap: 12px;
+}
+.kpi {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  min-width: 0;
+}
+.kl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .07em; margin-bottom: 5px; }
+.kv { font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; color: var(--heading); line-height: 1; }
+.kd { font-size: 12px; margin-top: 4px; }
+.kd.pos { color: var(--green); }
+.kd.neg { color: var(--red); }
+.kd.neu { color: var(--muted); }
+.ks { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+/* ——— TABLES ——— */
+.tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+.tbl th {
+  background: var(--surface2);
+  color: var(--accent2);
+  padding: 10px 12px;
+  text-align: left;
+  font-size: 11px;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.tbl td { padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.tbl tr:last-child td { border-bottom: none; }
+.tbl tr:nth-child(even) td { background: rgba(13,18,38,.5); }
+.tbl tr.highlight td { background: rgba(129,140,248,.08); }
+.tbl .accent { color: var(--accent2); font-weight: 600; }
+
+/* ——— FIBONACCI ——— */
+.fibo-wrap { position: relative; padding: 10px 0; }
+.fibo-row {
+  display: grid;
+  grid-template-columns: 70px 90px 1fr 70px;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 12.5px;
+}
+.fibo-pct { color: var(--muted); font-weight: 600; font-size: 11px; text-align: right; }
+.fibo-price { font-family: 'JetBrains Mono', monospace; color: var(--heading); font-size: 13px; }
+.fibo-bar-wrap { background: var(--surface2); border-radius: 4px; height: 6px; overflow: hidden; }
+.fibo-bar { height: 100%; border-radius: 4px; background: var(--border); }
+.fibo-bar.f100 { background: var(--green); }
+.fibo-bar.f61  { background: #6366f1; }
+.fibo-bar.f50  { background: #818cf8; }
+.fibo-bar.f38  { background: #a5b4fc; }
+.fibo-bar.f23  { background: var(--muted); }
+.fibo-bar.f0   { background: var(--red); }
+.fibo-label { font-size: 11px; color: var(--muted); }
+.fibo-current {
+  background: linear-gradient(90deg, rgba(129,140,248,.15), rgba(129,140,248,.05));
+  border: 1px solid rgba(129,140,248,.4);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 10px 0;
+  font-size: 13px;
+}
+.fibo-current .fcp { color: var(--accent2); font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 16px; }
+
+/* ——— TIMELINE ——— */
+.tl { position: relative; padding-left: 24px; }
+.tl::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--accent), transparent);
+}
+.tl-item { position: relative; padding: 0 0 22px 18px; }
+.tl-item::before {
+  content: '';
+  position: absolute;
+  left: -18px;
+  top: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--surface);
+}
+.tld {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 4px;
+  margin-bottom: 5px;
+}
+.tld-cat { background: rgba(129,140,248,.18); color: var(--accent2); }
+.tld-fin { background: rgba(16,185,129,.15); color: var(--green); }
+.tld-warn{ background: rgba(251,191,36,.13); color: var(--yellow); }
+.tld-neg { background: rgba(244,63,94,.13); color: var(--red); }
+.tld-next{ background: rgba(251,146,60,.13); color: var(--orange); }
+.tl-item .tl-date { font-size: 12px; color: var(--muted); display: block; margin-top: 3px; }
+.tl-item .tl-desc { font-size: 13.5px; color: var(--text); margin-top: 3px; }
+
+/* ——— SCÉNARIOS ——— */
+.scenario-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.scen-card {
+  background: var(--surface2);
+  border-radius: 12px;
+  padding: 18px 16px;
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.scen-card.bull::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--green); }
+.scen-card.neu::before  { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--yellow); }
+.scen-card.bear::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--red); }
+.scen-label { font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+.scen-label.bull { color: var(--green); }
+.scen-label.neu  { color: var(--yellow); }
+.scen-label.bear { color: var(--red); }
+.scen-prob {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+.scen-prob.bull { color: var(--green); }
+.scen-prob.neu  { color: var(--yellow); }
+.scen-prob.bear { color: var(--red); }
+.scen-target { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 600; color: var(--heading); margin-bottom: 8px; }
+.scen-desc { font-size: 12px; color: var(--muted); line-height: 1.55; }
+
+/* ——— SCORE DÉTAILLÉ ——— */
+.score-row { display: grid; grid-template-columns: 160px 1fr auto; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.score-row:last-child { border-bottom: none; }
+.score-name { font-size: 13px; color: var(--heading); font-weight: 600; }
+.score-bar-wrap { background: var(--surface2); border-radius: 6px; height: 8px; overflow: hidden; }
+.score-bar { height: 100%; border-radius: 6px; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+.score-val { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 700; color: var(--accent2); }
+.score-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; grid-column: 1 / -1; }
+
+/* ——— CONCLUSION ——— */
+.conclu {
+  background: linear-gradient(135deg, rgba(129,140,248,.07), rgba(129,140,248,.02));
+  border: 1px solid rgba(129,140,248,.25);
+  border-radius: 14px;
+  padding: 28px;
+}
+.conclu h2 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--heading);
+  margin-bottom: 16px;
+}
+.pros-cons { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 20px 0; }
+.pros, .cons {
+  background: var(--surface2);
+  border-radius: 10px;
+  padding: 16px;
+}
+.pros h4 { color: var(--green); font-size: 13px; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+.cons h4 { color: var(--red); font-size: 13px; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+.pros ul, .cons ul { list-style: none; font-size: 13px; }
+.pros li, .cons li { padding: 4px 0; display: flex; gap: 8px; }
+.pros li::before { content: '✓'; color: var(--green); flex-shrink: 0; }
+.cons li::before { content: '✗'; color: var(--red); flex-shrink: 0; }
+.levels-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: 18px; }
+.level-card {
+  background: var(--surface2);
+  border-radius: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  text-align: center;
+}
+.level-card .lc-label { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin-bottom: 6px; }
+.level-card .lc-val { font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; }
+.level-card.supp .lc-val { color: var(--green); }
+.level-card.res  .lc-val { color: var(--red); }
+.level-card.cat  .lc-val { color: var(--orange); font-size: 14px; }
+
+/* ——— HIGHLIGHT BOX ——— */
+.hbox {
+  background: rgba(129,140,248,.08);
+  border: 1px solid rgba(129,140,248,.20);
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin-top: 16px;
+  font-size: 13px;
+}
+.hbox .hb-title { font-size: 12px; font-weight: 600; color: var(--accent2); text-transform: uppercase; letter-spacing: .07em; margin-bottom: 8px; }
+
+/* ——— FOOTER ——— */
+footer {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px 24px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-top: 24px;
+}
+footer strong { color: var(--text); }
+footer a { color: var(--accent); text-decoration: none; }
+
+/* ——— RESPONSIVE ——— */
+@media (max-width: 600px) {
+  .hero { padding: 24px 20px; }
+  .scenario-row { grid-template-columns: 1fr; }
+  .pros-cons { grid-template-columns: 1fr; }
+  .levels-grid { grid-template-columns: 1fr 1fr; }
+  .score-row { grid-template-columns: 1fr auto; }
+  .score-sub { grid-column: 1 / -1; }
+}
+
+/* Animations légères */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero, .alert, .section, .conclu {
+  animation: fadeIn .45s ease both;
+}
+.section:nth-child(2) { animation-delay: .05s; }
+.section:nth-child(3) { animation-delay: .10s; }
+.section:nth-child(4) { animation-delay: .15s; }
+.section:nth-child(5) { animation-delay: .20s; }
+
+.pill {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 4px;
+  letter-spacing: .04em;
+}
+.pill-g { background: rgba(16,185,129,.15); color: var(--green); }
+.pill-r { background: rgba(244,63,94,.13); color: var(--red); }
+.pill-y { background: rgba(251,191,36,.13); color: var(--yellow); }
+.pill-a { background: rgba(129,140,248,.15); color: var(--accent2); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SECTION 1 — HERO
+═══════════════════════════════════════════════════════════════ -->
+<div class="hero">
+  <div class="hero-badge">🧬 Biotech · Maladies Neurologiques Rares · Euronext Growth Paris</div>
+  <h1 class="hero-title">THX Pharma <span>(ALTHX)</span></h1>
+  <p class="hero-tagline">Ex-Theranexus SA — Spécialiste maladies neurologiques rares — Lyon, France — ISIN FR0013286259</p>
+
+  <div class="hero-meta">
+    <div>📅 <strong>Analyse du 25/05/2026 à 13h00 CEST</strong></div>
+    <div>📍 <strong>Siège :</strong> Lyon (69008), France</div>
+    <div>💹 Cours : <span class="cours">3,620€</span> &nbsp;<span class="var-pos">▲ +4,62%</span></div>
+    <div>🏷️ <strong>Cap. boursière :</strong> ~49,9 M€</div>
+    <div>🕐 Timeframe : <strong>1S (Semaine) — référence</strong></div>
+  </div>
+
+  <div class="tml-row">
+    <div class="tml-badge">
+      <span class="tml-dot dot-g"></span>
+      <span class="tml-hor">CT</span>
+      <span class="tml-sig">🟢 HAUSSIER</span>
+    </div>
+    <div class="tml-badge">
+      <span class="tml-dot dot-g"></span>
+      <span class="tml-hor">MT</span>
+      <span class="tml-sig">🟢 HAUSSIER</span>
+    </div>
+    <div class="tml-badge">
+      <span class="tml-dot dot-g"></span>
+      <span class="tml-hor">LT</span>
+      <span class="tml-sig">🟢 HAUSSIER</span>
+    </div>
+  </div>
+
+  <div class="conviction-hero">
+    <span class="conv-star">⭐</span>
+    <span class="conv-label">Conviction globale</span>
+    <span class="conv-val">7,0 / 10</span>
+  </div>
+
+  <p class="disclaimer">⚠️ Analyse non professionnelle (NPC) — À titre informatif uniquement — Aucun conseil en investissement — Les performances passées ne préjugent pas des performances futures.</p>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SECTION 2 — ALERTES
+═══════════════════════════════════════════════════════════════ -->
+<div class="alert ag">
+  <span class="ico">🚀</span>
+  <div><strong>Accord Biocodex stratégique (fév. 2026) :</strong> Jusqu'à 173 M€ de paiements potentiels (12 M€ upfront + 161 M€ milestones + royalties à deux chiffres). Biocodex finance l'intégralité des coûts de la Phase 3 Batten-1 — visibilité financière sécurisée sur plusieurs années.</div>
+</div>
+<div class="alert ab">
+  <span class="ico">📊</span>
+  <div><strong>Trésorerie solide :</strong> 22,3 M€ au 31 mars 2026 (vs 1,979 M€ en sept. 2025). L'AK de 7,8 M€ (nov. 2025) + paiement Biocodex ont transformé la situation financière. Runway > 5 ans au rythme de cash burn actuel (~3 M€/an).</div>
+</div>
+<div class="alert aw">
+  <span class="ico">⚠️</span>
+  <div><strong>Lock-up AK novembre 2025 expiré :</strong> L'engagement d'abstention de 180 jours post-AK (17/11/2025 + 180j = ~15/05/2026) est arrivé à terme. Risque de pression vendeuse résiduelle à court terme. À surveiller sur les volumes.</div>
+</div>
+<div class="alert ao">
+  <span class="ico">📅</span>
+  <div><strong>AG 23 juin 2026 :</strong> Résolution de changement de dénomination sociale + potentielles délégations de dilution à surveiller dans l'ordre du jour complet. Congrès BIO San Diego 22 juin — présentation TFEB/ASO susceptible d'attirer des partenaires.</div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SECTION 3 — RÉGIME DE MARCHÉ
+═══════════════════════════════════════════════════════════════ -->
+<div class="section">
+  <h2 class="section-title"><span class="ico">🌡️</span> Régime de marché — Contexte macro</h2>
+  <table class="regime-table">
+    <thead>
+      <tr>
+        <th>Indice / Secteur</th>
+        <th>Régime actuel</th>
+        <th>Impact pour ALTHX</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>CAC 40</strong></td>
+        <td><span class="tag-rebond">Rebond / Consolidation</span></td>
+        <td>Correction violente ~-13% après conflit Iran (mars 2026), rebond +12% ensuite. Consolidation autour des 7 800-8 000 pts. Contexte neutre à légèrement positif pour les small caps.</td>
+      </tr>
+      <tr>
+        <td><strong>Biotech EU</strong></td>
+        <td><span class="tag-hausse">Reprise sectorielle</span></td>
+        <td>Regain d'appétit pour les biotechs confirmé (IPO Kailera +62,5% le 1er jour, avril 2026). Next Biotech index en hausse. Abivax +2,1% le 25/05/2026. Contexte sectoriel FAVORABLE.</td>
+      </tr>
+      <tr>
+        <td><strong>Euronext Growth</strong></td>
+        <td><span class="tag-range">Consolidation</span></td>
+        <td>Micro/Nano caps moins liquides, plus sensibles aux catalyseurs endogènes. Bêta ALTHX : 0,16 (faiblement corrélé aux indices). Protection relative lors des corrections macro.</td>
+      </tr>
+    </tbody>
+  </table>
+  <div style="margin-top:14px; font-size:12.5px; color:var(--muted); padding:10px 14px; background:var(--surface2); border-radius:8px;">
+    💡 <strong style="color:var(--text);">Bêta faible (0,16)</strong> — ALTHX suit peu les marchés globaux. Les mouvements sont principalement pilotés par des catalyseurs internes (données cliniques, partenariats, publications). Contexte macro neutre à favorable pour une entrée sur une dynamique propre.
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SECTION 4 — KPI GRID
+═══════════════════════════════════════════════════════════════ -->
+<div class="section">
+  <h2 class="section-title"><span class="ico">📊</span> KPIs clés</h2>
+  <div class="kg">
+    <div class="kpi">
+      <div class="kl">Cours</div>
+      <div class="kv">3,62€</div>
+      <div class="kd pos">▲ +4,62% ce jour</div>
+      <div class="ks">25/05/2026 13h00</div>
+    </div>
+    <div class="kpi">
+      <div class="kl">Cap. boursière</div>
+      <div class="kv">~50M€</div>
+      <div class="kd neu">Nano cap</div>
+      <div class="ks">13 796 556 actions</div>
+    </div>
+    <div class="kpi">
+      <div class="kl">Trésorerie</div>
+      <div class="kv">22,3M€</div>
+      <div class="kd pos">▲ vs 1,98M€ (S30)</div>
+      <div class="ks">Au 31/03/2026</div>
+    </div>
+    <div class="kpi">
+      <div class="kl">Trésorie / action</div>
+      <div class="kv">1,62€</div>
+      <div class="kd pos">45% du cours</div>
+      <div class="ks">Post-AK nov.2025</div>
+    </div>
+    <div class="kpi">
+      <div class="kl">RSI (14)</div>
+      <div class="kv" style="color:var(--green)">61,97</div>
+      <div class="kd pos">Zone haussière</div>
+      <div class="ks">Non surachat &lt;70</div>
+    </div>
+    <div class="kpi">
+      <div class="kl">MACD Zéro Lag</div>
+      <div class="kv" style="color:var(--green)">+0,063</div>
+      <div class="kd pos">Signal positif</div>
+      <div class="ks">Histogramme &gt;0</div>
+    </div>
+    <div class="kpi">
+      <div class="kl">Fibo actuel</div>
+      <div class="kv">Au-delà 61,8%</div>
+      <div class="kd pos">Position de force</div>
+      <div class="ks">3,62€ &gt; 3,27€</div>
+    </div>
+    <div class="kpi">
+      <div class="kl">Potentiel Biocodex</div>
+      <div class="kv">173M€</div>
+      <div class="kd pos">vs 50M€ cap</div>
+      <div class="ks">Milestones + royalties</div>
+    </div>
+    <div class="kpi">
+      <div class="kl">Objectif analyste</div>
+      <div class="kv" style="color:var(--orange)">5,80€</div>
+      <div class="kd pos">+60% upside</div>
+      <div class="ks">Portzamparc — Achat</div>
+    </div>
+    <div class="kpi">
+      <div class="kl">CA 2025</div>
+      <div class="kv" style="font-size:16px">813 k€</div>
+      <div class="kd neu">Subventions</div>
+      <div class="ks">Stade préclinique/early</div>
+    </div>
+    <div class="kpi">
+      <div class="kl">52 semaines</div>
+      <div class="kv" style="font-size:14px">0,26€–5,13€</div>
+      <div class="kd pos">+1292% du creux</div>
+      <div class="ks">Creux avr.2025 / ATH jan.2026</div>
+    </div>
+    <div class="kpi">
+      <div class="kl">Nb actions</div>
+      <div class="kv" style="font-size:15px">13,8M</div>
+      <div class="kd neu">Post-AK 17/11/2025</div>
+      <div class="ks">Flottant ~77%</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SECTION 5 — PRÉSENTATION SOCIÉTÉ & PIPELINE
+═══════════════════════════════════════════════════════════════ -->
+<div class="section">
+  <h2 class="section-title"><span class="ico">🧬</span> Présentation société & Pipeline</h2>
+  <p style="font-size:13.5px; margin-bottom:18px; color:var(--text);">
+    THX Pharma (ex-Theranexus SA) est une société biopharmaceutique lyonnaise fondée en 2013, spécialisée dans le développement de traitements pour les <strong style="color:var(--accent2);">maladies neurologiques rares à fort besoin médical non satisfait</strong>. Sa technologie distinctive cible les interactions entre neurones et cellules non-neuronales pour moduler la transmission synaptique. Renommée en septembre 2025, la société a signé en février 2026 un accord transformateur avec Biocodex couvrant deux candidats médicaments dans trois indications.
+  </p>
+  <table class="tbl">
+    <thead>
+      <tr>
+        <th>Candidat</th>
+        <th>Indication</th>
+        <th>Stade</th>
+        <th>Partenaire</th>
+        <th>Statut</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="accent">TX01</td>
+        <td>Maladie de Gaucher + Niemann-Pick C</td>
+        <td><span class="pill pill-g">Phase avancée</span></td>
+        <td>Exeltis (EU/Aus.) + Biocodex (US/CA)</td>
+        <td>Commercialisation Europe envisagée <strong>2027</strong></td>
+      </tr>
+      <tr>
+        <td class="accent">Batten-1</td>
+        <td>Maladie de Batten juvénile (CLN3)</td>
+        <td><span class="pill pill-y">Phase ½ → Phase 3</span></td>
+        <td>Biocodex (Licence mondiale)</td>
+        <td>Phase 3 démarrage prévu <strong>H2 2026</strong>. Lancement mondial 2030</td>
+      </tr>
+      <tr>
+        <td class="accent">TFEB/ASO (PickASO)</td>
+        <td>Maladies neurodégénératives (TFEB activateur)</td>
+        <td><span class="pill pill-a">Préclinique</span></td>
+        <td>Bpifrance (financement)</td>
+        <td>Présentation congrès BIO San Diego <strong>22 juin 2026</strong></td>
+      </tr>
+    </tbody>
+  </table>
+  <div style="margin-top:14px; font-size:12.5px; color:var(--muted); background:var(--surface2); padding:12px 16px; border-radius:8px; border-left:3px solid var(--accent);">
+    💊 <strong style="color:var(--text);">Modèle économique :</strong> THX Pharma développe, Biocodex/Exeltis financent et commercialisent. THX perçoit paiements d'étapes + royalties à deux chiffres. Modèle "asset-light" qui préserve la trésorerie. La prise en charge totale des coûts Phase 3 par Biocodex est la donnée la plus importante de l'année 2026.
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SECTION 6 — COMPARAISON SECTORIELLE
+═══════════════════════════════════════════════════════════════ -->
+<div class="section">
+  <h2 class="section-title"><span class="ico">⚖️</span> Comparaison sectorielle — Biotechs maladies rares EU</h2>
+  <p style="font-size:12.5px; color:var(--muted); margin-bottom:14px;">
+    Pour les biotechs sans revenus significatifs : comparaison sur capitalisation / trésorerie / stade pipeline. Les P/S et P/E sont non pertinents à ce stade.
+  </p>
+  <table class="tbl">
+    <thead>
+      <tr>
+        <th>Société</th>
+        <th>Ticker</th>
+        <th>Cap. (M€)</th>
+        <th>Tréso (M€)</th>
+        <th>Stade lead</th>
+        <th>Note</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Lysogène</td>
+        <td>ALLYG</td>
+        <td>~30M€</td>
+        <td>~5M€</td>
+        <td>Phase 2/3 (MPS IIIA)</td>
+        <td>Comparable maladies rares pédiatriques, tréso inférieure</td>
+      </tr>
+      <tr>
+        <td>Sensorion</td>
+        <td>ALSEN</td>
+        <td>~35M€</td>
+        <td>~8M€</td>
+        <td>Phase 2 (Surdité)</td>
+        <td>Nano cap maladies rares, financement sous pression</td>
+      </tr>
+      <tr>
+        <td>Pharnext</td>
+        <td>ALPNX</td>
+        <td>~20M€</td>
+        <td>&lt;3M€</td>
+        <td>Phase 3 (CMT)</td>
+        <td>Plus avancé mais tréso précaire, forte dilution historique</td>
+      </tr>
+      <tr class="highlight">
+        <td><strong>THX Pharma</strong></td>
+        <td><strong>ALTHX</strong></td>
+        <td><strong>~50M€</strong></td>
+        <td><strong>22,3M€</strong></td>
+        <td><strong>Phase ½→3 + commercialisation proche</strong></td>
+        <td style="color:var(--green)"><strong>← Prime justifiée : tréso la + solide du groupe, accord Biocodex 173M€, Biocodex finance Phase 3</strong></td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="hbox" style="margin-top:14px;">
+    <div class="hb-title">🏆 Position relative</div>
+    THX Pharma se négocie avec une prime méritée vs ses pairs : trésorerie 22,3 M€ est 2-4x supérieure aux comparables, pipeline dual (TX01 near-commercial + Batten-1 en Phase 3) et coûts Phase 3 entièrement externalisés chez Biocodex. <strong style="color:var(--accent2);">Décote résiduelle par rapport au potentiel 173 M€ de l'accord Biocodex</strong> (capitalisation actuelle = 29% du deal value).
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SECTION 7 — CHRONOLOGIE
+═══════════════════════════════════════════════════════════════ -->
+<div class="section">
+  <h2 class="section-title"><span class="ico">🗓️</span> Chronologie clés</h2>
+  <div class="tl">
+
+    <div class="tl-item">
+      <span class="tld tld-neg">Creux absolu</span>
+      <span class="tl-date">Avril 2025</span>
+      <p class="tl-desc">Cours à 0,26€ — point bas historique de la période analysée. Trésorerie critique (2,1M€ à fin juin 2025). Risque de continuité d'exploitation perçu par le marché.</p>
+    </div>
+
+    <div class="tl-item">
+      <span class="tld tld-fin">AK transformatrice</span>
+      <span class="tl-date">13–17 novembre 2025</span>
+      <p class="tl-desc">Augmentation de capital de 7,84 M€ par émission de 4 356 804 actions à 1,80€/action. Fort engagement des actionnaires existants. Capital porté à 13 796 556 actions. Lock-up 180 jours → expiré ~15/05/2026.</p>
+    </div>
+
+    <div class="tl-item">
+      <span class="tld tld-cat">ATH de swing</span>
+      <span class="tl-date">Janvier 2026</span>
+      <p class="tl-desc">Cours à 5,13€ — ATH du swing haussier. Niveau utilisé comme borne haute du tracé Fibonacci. Forte pression vendeuse ensuite avec consolidation.</p>
+    </div>
+
+    <div class="tl-item">
+      <span class="tld tld-cat">Accord Biocodex</span>
+      <span class="tl-date">10 février 2026</span>
+      <p class="tl-desc">Accord stratégique de licences couvrant Batten-1 (licence mondiale) + TX01 (US/Canada). Montant total potentiel : 173 M€. Biocodex finance 100% des coûts Phase 3. Paiement upfront : 12 M€.</p>
+    </div>
+
+    <div class="tl-item">
+      <span class="tld tld-fin">Résultats annuels 2025</span>
+      <span class="tl-date">28 avril 2026</span>
+      <p class="tl-desc">Publication résultats annuels + trésorerie au 31/03/2026 : 22,3 M€. CA 2025 : 813 k€. Perte nette ~3 M€. Nomination DGA Julien Veys. Point d'activité positif sur exécution des partenariats.</p>
+    </div>
+
+    <div class="tl-item">
+      <span class="tld tld-next">⚡ PROCHAIN — BIO San Diego</span>
+      <span class="tl-date">22 juin 2026</span>
+      <p class="tl-desc">THX Pharma présente ses avancées au congrès BIO International Convention à San Diego (22-25 juin 2026). Focus potentiel sur TFEB/ASO. Peut attirer des partenaires industriels. Catalyseur non encore intégré par le marché.</p>
+    </div>
+
+    <div class="tl-item">
+      <span class="tld tld-next">⚡ PROCHAIN — AG</span>
+      <span class="tl-date">23 juin 2026</span>
+      <p class="tl-desc">Assemblée Générale annuelle. Résolution de nouvelle dénomination sociale au vote. Possibles résolutions de délégation de capital à surveiller dans l'ordre du jour (risque dilution potentiel).</p>
+    </div>
+
+    <div class="tl-item">
+      <span class="tld tld-next">⚡ PROCHAIN — Trésorerie</span>
+      <span class="tl-date">9 juillet 2026</span>
+      <p class="tl-desc">Publication de la trésorerie au 30 juin 2026. Premier bilan de l'utilisation des fonds post-AK et post-paiement Biocodex. Point d'attention sur le rythme de cash burn.</p>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SECTION 8 — ANALYSE TECHNIQUE
+═══════════════════════════════════════════════════════════════ -->
+<div class="section">
+  <h2 class="section-title"><span class="ico">📈</span> Analyse technique — Timeframe 1S (Semaine)</h2>
+
+  <!-- Fibonacci -->
+  <h3 style="font-size:14px; color:var(--accent2); margin-bottom:14px; font-weight:600;">🔢 Niveaux Fibonacci</h3>
+  <p style="font-size:12.5px; color:var(--muted); margin-bottom:16px;">
+    Tracé entre <strong style="color:var(--red);">0,26€</strong> (creux absolu — avril 2025) et <strong style="color:var(--green);">5,13€</strong> (ATH de swing — janvier 2026). Amplitude : 4,87€.
+  </p>
+
+  <div class="fibo-current">
+    ▶ Cours actuel <span class="fcp">3,620€</span> — <strong style="color:var(--accent2);">Au-delà du niveau 61,8% (3,27€)</strong> — Position technique de FORCE
+  </div>
+
+  <div class="fibo-wrap" style="margin-top:14px;">
+    <div class="fibo-row">
+      <div class="fibo-pct">100%</div>
+      <div class="fibo-price">5,130€</div>
+      <div class="fibo-bar-wrap"><div class="fibo-bar f100" style="width:100%"></div></div>
+      <div class="fibo-label">ATH swing / Résistance majeure</div>
+    </div>
+    <div class="fibo-row">
+      <div class="fibo-pct">78,6%</div>
+      <div class="fibo-price">4,093€</div>
+      <div class="fibo-bar-wrap"><div class="fibo-bar f61" style="width:78.6%"></div></div>
+      <div class="fibo-label">Résistance intermédiaire</div>
+    </div>
+    <div class="fibo-row">
+      <div class="fibo-pct">61,8%</div>
+      <div class="fibo-price">3,270€</div>
+      <div class="fibo-bar-wrap"><div class="fibo-bar f61" style="width:61.8%"></div></div>
+      <div class="fibo-label">⬅ Support actif — cours au-dessus ✓</div>
+    </div>
+    <div class="fibo-row">
+      <div class="fibo-pct">50%</div>
+      <div class="fibo-price">2,695€</div>
+      <div class="fibo-bar-wrap"><div class="fibo-bar f50" style="width:50%"></div></div>
+      <div class="fibo-label">Support intermédiaire</div>
+    </div>
+    <div class="fibo-row">
+      <div class="fibo-pct">38,2%</div>
+      <div class="fibo-price">2,120€</div>
+      <div class="fibo-bar-wrap"><div class="fibo-bar f38" style="width:38.2%"></div></div>
+      <div class="fibo-label">Support fort (zone verte chart)</div>
+    </div>
+    <div class="fibo-row">
+      <div class="fibo-pct">23,6%</div>
+      <div class="fibo-price">1,409€</div>
+      <div class="fibo-bar-wrap"><div class="fibo-bar f23" style="width:23.6%"></div></div>
+      <div class="fibo-label">Support profond</div>
+    </div>
+    <div class="fibo-row">
+      <div class="fibo-pct">0%</div>
+      <div class="fibo-price">0,260€</div>
+      <div class="fibo-bar-wrap"><div class="fibo-bar f0" style="width:8%"></div></div>
+      <div class="fibo-label">Creux absolu — pivot bas</div>
+    </div>
+  </div>
+
+  <!-- Figures AT -->
+  <h3 style="font-size:14px; color:var(--accent2); margin:24px 0 14px; font-weight:600;">🔍 Figures chartistes détectées</h3>
+
+  <div style="background:rgba(16,185,129,.07); border:1px solid rgba(16,185,129,.2); border-radius:10px; padding:16px 18px; margin-bottom:14px;">
+    <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+      <span style="font-size:20px;">🏆</span>
+      <strong style="color:var(--green); font-size:14px;">TASSE AVEC ANSE — Formation en cours</strong>
+      <span class="pill pill-y">Quasi-complète</span>
+    </div>
+    <p style="font-size:13px; color:var(--text);">
+      Structure identifiable : arc de fond arrondi entre le creux d'avril 2025 (0,26€) et le rebord (ATH 5,13€ en janvier 2026), suivi d'une consolidation latérale depuis février 2026 formant l'anse entre ~3,10€ et ~4,22€. <strong style="color:var(--accent2);">Objectif théorique</strong> projeté depuis la cassure du rebord (5,13€) = 5,13€ + hauteur de la tasse (4,87€) → <strong style="color:var(--green);">cible ~10€</strong> (très long terme / spéculatif). La cassure immédiate du rebord (>4,22€-4,50€) avec volumes confirmerait la figure.
+    </p>
+    <p style="font-size:12px; color:var(--muted); margin-top:6px;">⚠️ Signal spéculatif à très long terme — la figure ne sera confirmée que par une cassure nette des plus hauts en volumes.</p>
+  </div>
+
+  <div style="background:rgba(129,140,248,.07); border:1px solid rgba(129,140,248,.2); border-radius:10px; padding:16px 18px; margin-bottom:14px;">
+    <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+      <span style="font-size:18px;">➡️</span>
+      <strong style="color:var(--accent2); font-size:14px;">RANGE / CONSOLIDATION — Formation complète</strong>
+      <span class="pill pill-a">Confirmée</span>
+    </div>
+    <p style="font-size:13px; color:var(--text);">
+      Canal horizontal bien défini entre ~3,27€ (support Fibo 61,8%) et ~4,217€ (résistance rouge visible). Le titre consolide dans ce range depuis fin janvier 2026. Breakout haussier au-dessus de 4,22€ avec volumes libèrerait une impulsion vers 5,13€ (ATH). Retour sous 3,27€ serait technique de méfiance.
+    </p>
+  </div>
+
+  <!-- Bollinger + Volumes -->
+  <h3 style="font-size:14px; color:var(--accent2); margin:24px 0 14px; font-weight:600;">📉 Bandes de Bollinger (20,2) & Volumes</h3>
+  <table class="tbl">
+    <thead><tr><th>Indicateur</th><th>Observation</th><th>Signal</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Bandes de Bollinger</strong></td>
+        <td>Bandes en légère expansion depuis la contraction de l'anse. Cours dans la moitié supérieure des bandes. Pas de Squeeze notable actuellement.</td>
+        <td><span class="pill pill-g">Tendance haussière modérée</span></td>
+      </tr>
+      <tr>
+        <td><strong>RSI (14)</strong></td>
+        <td>61,97 — Zone haussière claire, pas encore en surachat (&lt;70). Marge de progression disponible avant excès technique.</td>
+        <td><span class="pill pill-g">Positif — Marge haussière</span></td>
+      </tr>
+      <tr>
+        <td><strong>MACD Zéro Lag (12,26,9)</strong></td>
+        <td>+0,06345 — Signal positif mais faible. Histogramme légèrement positif. Pas de divergence baissière identifiée.</td>
+        <td><span class="pill pill-g">Positif — Confirmation CT</span></td>
+      </tr>
+      <tr>
+        <td><strong>Volumes</strong></td>
+        <td>Volumes en consolidation (petits volumes sur le range actuel selon forum Investing). À surveiller sur un éventuel breakout pour valider l'impulsion.</td>
+        <td><span class="pill pill-y">Neutre — Attente breakout</span></td>
+      </tr>
+      <tr>
+        <td><strong>SMA 20 / 50 / 100</strong></td>
+        <td>Cours au-dessus des trois moyennes mobiles dynamiques visibles sur le graphique 1S — Configuration en ordre haussier (bulls alignement).</td>
+        <td><span class="pill pill-g">Haussier — MMs en ordre</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SECTION 9 — CONSENSUS ANALYSTES
+═══════════════════════════════════════════════════════════════ -->
+<div class="section">
+  <h2 class="section-title"><span class="ico">🔬</span> Consensus analystes</h2>
+  <table class="tbl">
+    <thead>
+      <tr>
+        <th>Analyste</th>
+        <th>Maison</th>
+        <th>Recommandation</th>
+        <th>Objectif</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Christophe Dombu</td>
+        <td><strong>Portzamparc BNP Paribas</strong></td>
+        <td><span class="pill pill-g">Achat Fort</span></td>
+        <td style="font-family:'JetBrains Mono',monospace; font-size:15px; color:var(--orange);">5,80€</td>
+        <td>2025/2026 (date précise non disponible — source Zonebourse/Investing)</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="hbox">
+    <div class="hb-title">📊 Dispersion consensus</div>
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:12px; font-size:13px;">
+      <div style="text-align:center;">
+        <div style="color:var(--muted); font-size:11px; margin-bottom:4px;">OBJ MIN</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:18px; color:var(--accent2);">5,80€</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="color:var(--muted); font-size:11px; margin-bottom:4px;">OBJ MOYEN</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:18px; color:var(--accent2);">5,80€</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="color:var(--muted); font-size:11px; margin-bottom:4px;">OBJ MAX</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:18px; color:var(--accent2);">5,80€</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="color:var(--muted); font-size:11px; margin-bottom:4px;">NB ANALYSTES</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:18px; color:var(--muted);">1</div>
+      </div>
+    </div>
+    <p style="font-size:12px; color:var(--muted); margin-top:10px;">
+      ⚠️ <strong style="color:var(--text);">Couverture analyst très limitée (1 analyste)</strong> — Portzamparc couvre THX depuis le début. L'objectif à 5,80€ représente un upside de +60% vs cours actuel de 3,62€. L'absence de contre-point analytique est un biais à avoir en tête. Source : Zonebourse, Investing.com (14/04/2026).
+    </p>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SECTION 10 — SCÉNARIOS PROBABILISÉS
+═══════════════════════════════════════════════════════════════ -->
+<div class="section">
+  <h2 class="section-title"><span class="ico">🎯</span> Scénarios probabilisés</h2>
+  <div class="scenario-row">
+
+    <div class="scen-card bull">
+      <div class="scen-label bull">🟢 Haussier</div>
+      <div class="scen-prob bull">45%</div>
+      <div class="scen-target">→ 4,22€ puis 5,13€</div>
+      <div class="scen-desc">
+        <strong>Déclencheurs :</strong><br>
+        · Présentation BIO San Diego 22/06 → accord TFEB/ASO<br>
+        · Démarrage Phase 3 Batten-1 (H2 2026)<br>
+        · Commercialisation TX01 Europe confirmée 2027<br>
+        · Breakout du range >4,22€ en volumes<br><br>
+        <strong>Horizon :</strong> 3–6 mois<br>
+        <em>Cibles : Fibo 78,6% (4,09€) puis ATH (5,13€)</em>
+      </div>
+    </div>
+
+    <div class="scen-card neu">
+      <div class="scen-label neu">🟡 Neutre</div>
+      <div class="scen-prob neu">35%</div>
+      <div class="scen-target">→ 3,27€ – 3,62€</div>
+      <div class="scen-desc">
+        <strong>Déclencheurs :</strong><br>
+        · AG 23/06 sans surprise (résolutions standards)<br>
+        · Pas de news entre AG et résultats semestriels sept. 2026<br>
+        · Marché en attente de catalyseurs datés<br>
+        · Range 3,27€ / 4,22€ maintenu<br><br>
+        <strong>Horizon :</strong> 2–4 mois<br>
+        <em>Consolidation saine au-dessus Fibo 61,8%</em>
+      </div>
+    </div>
+
+    <div class="scen-card bear">
+      <div class="scen-label bear">🔴 Baissier</div>
+      <div class="scen-prob bear">20%</div>
+      <div class="scen-target">→ 2,70€ puis 2,12€</div>
+      <div class="scen-desc">
+        <strong>Déclencheurs :</strong><br>
+        · AG 23/06 : résolutions dilution agressives adoptées<br>
+        · Retard Phase 3 Batten-1 annoncé<br>
+        · Déception données cliniques TX01<br>
+        · Pression vendeuse post-lock-up + correction marché<br><br>
+        <strong>Horizon :</strong> 1–3 mois<br>
+        <em>Cibles : Fibo 50% (2,70€) puis 38,2% (2,12€)</em>
+      </div>
+    </div>
+
+  </div>
+  <p style="font-size:12px; color:var(--muted); margin-top:14px; padding:10px 14px; background:var(--surface2); border-radius:8px;">
+    Σ = 45% + 35% + 20% = 100% ✓ — Les probabilités reflètent la solidité fondamentale (tréso, Biocodex) contrebalancée par la micro-cap, le flottant élevé et la couverture analyst limitée.
+  </p>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SECTION 11 — RISQUES
+═══════════════════════════════════════════════════════════════ -->
+<div class="section">
+  <h2 class="section-title"><span class="ico">⚠️</span> Risques & Points de vigilance</h2>
+  <table class="tbl">
+    <thead><tr><th>Risque</th><th>Niveau</th><th>Commentaire</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Lock-up expiré</strong></td>
+        <td><span class="pill pill-y">Modéré</span></td>
+        <td>Engagement d'abstention 180 jours post-AK expiré ~15/05/2026. Risque de pression vendeuse résiduelle. À surveiller sur volumes en mai-juin.</td>
+      </tr>
+      <tr>
+        <td><strong>AG 23/06 — Dilution potentielle</strong></td>
+        <td><span class="pill pill-y">Modéré</span></td>
+        <td>Ordre du jour à vérifier avant l'AG. Résolutions de délégation de capital standard dans les biotechs. Tréso actuelle (22,3 M€) rend une AK immédiate peu probable mais à surveiller.</td>
+      </tr>
+      <tr>
+        <td><strong>Risque clinique Batten-1</strong></td>
+        <td><span class="pill pill-y">Modéré</span></td>
+        <td>Phase 3 non encore démarrée. Maladie ultra-rare = faible effectif de patients, recrutement long. Résultats binaires à 5+ ans.</td>
+      </tr>
+      <tr>
+        <td><strong>Nano cap / Liquidité</strong></td>
+        <td><span class="pill pill-y">Modéré</span></td>
+        <td>Flottant 77% mais volumes parfois faibles (manipulation possible, spread élevé). Prudence sur les tailles de position. Contrat de liquidité Portzamparc renforcé récemment.</td>
+      </tr>
+      <tr>
+        <td><strong>Dépendance aux partenaires</strong></td>
+        <td><span class="pill pill-a">Faible</span></td>
+        <td>Biocodex et Exeltis financent et commercialisent. Si un partenaire se retire, impact fort. Cependant, engagements contractuels solides (173 M€ de deal value).</td>
+      </tr>
+      <tr>
+        <td><strong>Going concern</strong></td>
+        <td><span class="pill pill-g">Absent</span></td>
+        <td>Aucune clause de continuité d'exploitation mentionnée dans les derniers comptes (résultats annuels 2025 publiés le 28/04/2026). Tréso 22,3 M€ + coûts Phase 3 externalisés = situation confortable.</td>
+      </tr>
+      <tr>
+        <td><strong>CA quasi nul</strong></td>
+        <td><span class="pill pill-a">Structurel</span></td>
+        <td>813 k€ de CA (subventions) en 2025. Stade de développement. Revenus commerciaux attendus à partir de 2027 (TX01). À intégrer dans la valorisation : c'est une action de croissance longue.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SECTION 12 — SCORE DE CONVICTION DÉTAILLÉ
+═══════════════════════════════════════════════════════════════ -->
+<div class="section">
+  <h2 class="section-title"><span class="ico">⭐</span> Score de conviction détaillé</h2>
+
+  <div class="score-row">
+    <div>
+      <div class="score-name">🔧 Technique</div>
+      <div style="font-size:12px; color:var(--muted);">Pondération 25%</div>
+    </div>
+    <div>
+      <div class="score-bar-wrap"><div class="score-bar" style="width:70%"></div></div>
+    </div>
+    <div class="score-val">7,0 / 10</div>
+    <div class="score-sub">RSI 61,97 haussier non surachat · MACD positif · Cours au-dessus Fibo 61,8% · Tasse avec anse en formation · Range bien défini · MMs en ordre haussier · Volume faibles = point négatif</div>
+  </div>
+
+  <div class="score-row">
+    <div>
+      <div class="score-name">📊 Fondamentaux</div>
+      <div style="font-size:12px; color:var(--muted);">Pondération 25%</div>
+    </div>
+    <div>
+      <div class="score-bar-wrap"><div class="score-bar" style="width:75%"></div></div>
+    </div>
+    <div class="score-val">7,5 / 10</div>
+    <div class="score-sub">Tréso 22,3 M€ (>5 ans runway) · Accord Biocodex 173 M€ · Biocodex finance Phase 3 · CA quasi nul (-) · Perte opéra ~3M€/an (-) · Modèle asset-light (+) · Tréso/action = 1,62€ = 45% du cours (+)</div>
+  </div>
+
+  <div class="score-row">
+    <div>
+      <div class="score-name">⚡ Catalyseurs</div>
+      <div style="font-size:12px; color:var(--muted);">Pondération 20%</div>
+    </div>
+    <div>
+      <div class="score-bar-wrap"><div class="score-bar" style="width:80%"></div></div>
+    </div>
+    <div class="score-val">8,0 / 10</div>
+    <div class="score-sub">BIO San Diego 22/06 (TFEB/ASO · possible partenaire) · AG 23/06 · Démarrage Phase 3 H2 2026 · Commercialisation TX01 2027 · Tréso 30/06 (9 juillet) · Résultats semestriels sept. 2026 · Catalyseurs rapprochés et datés</div>
+  </div>
+
+  <div class="score-row">
+    <div>
+      <div class="score-name">🔬 Consensus analystes</div>
+      <div style="font-size:12px; color:var(--muted);">Pondération 15%</div>
+    </div>
+    <div>
+      <div class="score-bar-wrap"><div class="score-bar" style="width:50%"></div></div>
+    </div>
+    <div class="score-val">5,0 / 10</div>
+    <div class="score-sub">1 seul analyste (Portzamparc) · Objectif 5,80€ (+60% upside) · Pas de consensus contradictoire mais absence de diversification analytique · Biais possible (Portzamparc = chef de file AK)</div>
+  </div>
+
+  <div class="score-row">
+    <div>
+      <div class="score-name">🛡️ Risques</div>
+      <div style="font-size:12px; color:var(--muted);">Pondération 15%</div>
+    </div>
+    <div>
+      <div class="score-bar-wrap"><div class="score-bar" style="width:70%"></div></div>
+    </div>
+    <div class="score-val">7,0 / 10</div>
+    <div class="score-sub">Pas de going concern · Tréso confortable · Lock-up expiré (risque modéré) · AG résolutions dilution potentielles · Nano cap/liquidité · Bêta 0,16 = protection macro</div>
+  </div>
+
+  <div style="margin-top:24px; background:rgba(251,146,60,.08); border:1px solid rgba(251,146,60,.25); border-radius:12px; padding:18px 22px; display:flex; align-items:center; gap:16px;">
+    <span style="font-size:36px;">⭐</span>
+    <div>
+      <div style="color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.07em; margin-bottom:4px;">Score global pondéré</div>
+      <div style="font-family:'JetBrains Mono',monospace; font-size:32px; font-weight:700; color:var(--orange);">7,0 / 10</div>
+      <div style="font-size:12.5px; color:var(--muted); margin-top:4px;">= (7,0×0,25) + (7,5×0,25) + (8,0×0,20) + (5,0×0,15) + (7,0×0,15) = 1,75 + 1,875 + 1,60 + 0,75 + 1,05</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SECTION 13 — CONCLUSION & AVIS PERSONNEL
+═══════════════════════════════════════════════════════════════ -->
+<div class="conclu">
+  <h2>💬 Conclusion & Avis personnel</h2>
+  <p style="font-size:14px; color:var(--text); line-height:1.75; margin-bottom:20px;">
+    THX Pharma est en 2026 une valeur <strong style="color:var(--accent2);">fondamentalement transformée</strong> par rapport à ce qu'elle était en 2024. La combinaison de l'AK réussie (7,8 M€ en nov. 2025) + de l'accord Biocodex (12 M€ upfront + 161 M€ milestones) a résolu le problème numéro 1 de la société : la trésorerie. Avec <strong style="color:var(--green);">22,3 M€ en caisse au 31/03/2026</strong> et les coûts de la Phase 3 entièrement portés par Biocodex, le risque de continuité d'exploitation a disparu. La capitalisation de ~50 M€ représente seulement 29% du potentiel total de l'accord Biocodex seul.
+  </p>
+  <p style="font-size:14px; color:var(--text); line-height:1.75; margin-bottom:20px;">
+    Techniquement, la structure est <strong style="color:var(--accent2);">constructive</strong> : cours au-dessus du Fibo 61,8%, RSI haussier non surachat (62), MACD positif, tasse avec anse en formation. Le range 3,27€-4,22€ est un coil avant breakout. La question est le timing — et il y a <strong style="color:var(--orange);">deux catalyseurs datés en juin 2026</strong> (BIO San Diego 22/06 + AG 23/06) qui peuvent être le déclencheur.
+  </p>
+  <p style="font-size:14px; color:var(--text); line-height:1.75; margin-bottom:20px;">
+    Le principal biais de l'analyse : <strong style="color:var(--red);">1 seul analyste</strong> couvre la valeur, et c'est le chef de file de l'AK (Portzamparc) — ce qui limite l'objectivité du consensus. Les volumes en consolidation sont faibles, ce qui peut signifier soit absence de pression vendeuse, soit manque d'intérêt. Le flottant élevé (77%) et le lock-up expiré méritent surveillance.
+  </p>
+
+  <div class="pros-cons">
+    <div class="pros">
+      <h4>✅ Arguments haussiers</h4>
+      <ul>
+        <li>Tréso 22,3 M€ = 45% du cours (coussin de sécurité)</li>
+        <li>Biocodex finance 100% Phase 3 Batten-1</li>
+        <li>Deal Biocodex 173 M€ > 3x la capitalisation</li>
+        <li>TX01 : commercialisation Europe 2027</li>
+        <li>RSI haussier non surachat = marge haussière</li>
+        <li>Tasse avec anse potentielle — structure rare</li>
+        <li>BIO San Diego 22/06 = catalyseur non pricé</li>
+        <li>Bêta 0,16 = protection relative lors des crises</li>
+      </ul>
+    </div>
+    <div class="cons">
+      <h4>❌ Arguments baissiers</h4>
+      <ul>
+        <li>CA quasi nul — pertes opérationnelles ~3 M€/an</li>
+        <li>1 seul analyste (Portzamparc = chef de file AK)</li>
+        <li>Nano cap = spread, liquidité limitée</li>
+        <li>Lock-up nov. 2025 expiré — pression résiduelle</li>
+        <li>AG 23/06 — résolutions dilution potentielles</li>
+        <li>Batten-1 Phase 3 : résultats binaires à 5+ ans</li>
+        <li>Volume faibles sur la consolidation actuelle</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="background:rgba(129,140,248,.07); border:1px solid rgba(129,140,248,.2); border-radius:10px; padding:16px 18px; margin-bottom:20px; font-size:13.5px; color:var(--text);">
+    <strong style="color:var(--accent2);">Mon avis franc :</strong> THX Pharma est une des biotechs françaises les mieux positionnées en termes de visibilité financière pour 2026-2027. L'accord Biocodex est structurellement sous-estimé. Le cours actuel (~3,62€) offre une <strong style="color:var(--green);">marge de sécurité implicite grâce à la tréso/action de 1,62€</strong> (downside réel limité par les fondamentaux). Le BIO San Diego et l'AG fin juin sont deux micro-catalyseurs qui peuvent accélérer la figure tasse avec anse. Je ne ferais <strong>pas de position spéculative courte</strong> dans ce contexte. Pour un investisseur long terme (LT), le profil risque/rendement est intéressant en-dessous de 4€. Gestion prudente : stop mental sous 3,27€ (Fibo 61,8%).
+  </div>
+
+  <h3 style="font-size:14px; color:var(--accent2); margin-bottom:14px; font-weight:600;">📌 Niveaux techniques clés</h3>
+  <div class="levels-grid">
+    <div class="level-card supp">
+      <div class="lc-label">Support 1</div>
+      <div class="lc-val">3,27€</div>
+      <div style="font-size:11px; color:var(--muted); margin-top:4px;">Fibo 61,8% — Stop mental</div>
+    </div>
+    <div class="level-card supp">
+      <div class="lc-label">Support 2</div>
+      <div class="lc-val">2,70€</div>
+      <div style="font-size:11px; color:var(--muted); margin-top:4px;">Fibo 50% — Support fort</div>
+    </div>
+    <div class="level-card supp">
+      <div class="lc-label">Support 3</div>
+      <div class="lc-val">2,04€</div>
+      <div style="font-size:11px; color:var(--muted); margin-top:4px;">Zone verte chart — Fibo 38,2%</div>
+    </div>
+    <div class="level-card res">
+      <div class="lc-label">Résistance 1</div>
+      <div class="lc-val">4,22€</div>
+      <div style="font-size:11px; color:var(--muted); margin-top:4px;">Zone rouge chart — Rebord anse</div>
+    </div>
+    <div class="level-card res">
+      <div class="lc-label">Résistance 2</div>
+      <div class="lc-val">4,50€</div>
+      <div style="font-size:11px; color:var(--muted); margin-top:4px;">Fibo 78,6% ~4,09€ puis gap</div>
+    </div>
+    <div class="level-card res">
+      <div class="lc-label">ATH Swing</div>
+      <div class="lc-val">5,13€</div>
+      <div style="font-size:11px; color:var(--muted); margin-top:4px;">Fibo 100% — Objectif CT</div>
+    </div>
+  </div>
+
+  <div style="margin-top:20px; background:var(--surface2); border-radius:10px; padding:16px 18px;">
+    <h4 style="font-size:13px; color:var(--orange); margin-bottom:10px; font-weight:600;">⚡ Catalyseurs datés à surveiller</h4>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; font-size:13px;">
+      <div>📅 <strong style="color:var(--text);">22 juin 2026</strong> — BIO San Diego : présentation TFEB/ASO (peut-être non encore pricé)</div>
+      <div>📅 <strong style="color:var(--text);">23 juin 2026</strong> — AG : ordre du jour à surveiller (résolutions dilution)</div>
+      <div>📅 <strong style="color:var(--text);">9 juillet 2026</strong> — Trésorerie au 30/06/2026 (bilan semestriel)</div>
+      <div>📅 <strong style="color:var(--text);">H2 2026</strong> — Démarrage Phase 3 Batten-1 (annonce attendue)</div>
+      <div>📅 <strong style="color:var(--text);">29 sept. 2026</strong> — Résultats semestriels S1 2026</div>
+      <div>📅 <strong style="color:var(--text);">2027</strong> — Commercialisation TX01 Europe (Exeltis)</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════════════════════ -->
+<footer>
+  <strong>Sources vérifiées :</strong>
+  Actusnews (communiqués officiels THX Pharma — 28/04/2026, 10/02/2026, 13/11/2025) ·
+  Zonebourse (consensus analyste) ·
+  Investing.com (données techniques) ·
+  ADVFN (nombre d'actions : 13 796 556 — source communiqué AK 17/11/2025) ·
+  BusinessWire / Boursorama (accord Biocodex 10/02/2026) ·
+  Theranexus.com/agenda-financier (calendrier 2026) ·
+  ProRealTime (graphique 1S — captures 25/05/2026) ·
+  Cafedelabourse.com / MoneyvoxFr (contexte CAC 40 mai 2026)<br><br>
+
+  <strong>⚠️ Disclaimer NPC complet :</strong>
+  Cette analyse est rédigée par un investisseur particulier non professionnel (NPC) à titre strictement informatif et personnel. Elle ne constitue en aucun cas un conseil en investissement, une recommandation d'achat ou de vente, ni une sollicitation quelconque. Les données financières sont issues de sources publiques et peuvent comporter des erreurs. Les performances passées ne préjugent pas des performances futures. Tout investissement comporte un risque de perte en capital, pouvant être total dans le cas de micro-capitalisations. L'auteur peut détenir une position sur ALTHX. Avant tout investissement, consultez un conseiller financier agréé.<br><br>
+
+  <em>Analyse générée le 25/05/2026 à 13h00 · PROMPT MASTER V5 · Format Forum Boursorama</em>
+</footer>
+
+</div><!-- /.wrap -->
+</body>
+</html>
