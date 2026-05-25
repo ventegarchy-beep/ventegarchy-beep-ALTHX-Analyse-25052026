@@ -478,7 +478,7 @@ footer a { color: var(--accent); text-decoration: none; }
   <p class="hero-tagline">Ex-Theranexus SA — Spécialiste maladies neurologiques rares — Lyon, France — ISIN FR0013286259</p>
 
   <div class="hero-meta">
-    <div>📅 <strong>Analyse du 25/05/2026 à 13h00 CEST</strong></div>
+    <div>📅 <strong>Analyse du 25/05/2026 — Version mise à jour</strong></div>
     <div>📍 <strong>Siège :</strong> Lyon (69008), France</div>
     <div>💹 Cours : <span class="cours">3,620€</span> &nbsp;<span class="var-pos">▲ +4,62%</span></div>
     <div>🏷️ <strong>Cap. boursière :</strong> ~52,4 M€</div>
@@ -1307,9 +1307,20 @@ footer a { color: var(--accent); text-decoration: none; }
   <strong>⚠️ Disclaimer NPC complet :</strong>
   Cette analyse est rédigée par un investisseur particulier non professionnel (NPC) à titre strictement informatif et personnel. Elle ne constitue en aucun cas un conseil en investissement, une recommandation d'achat ou de vente, ni une sollicitation quelconque. Les données financières sont issues de sources publiques et peuvent comporter des erreurs. Les performances passées ne préjugent pas des performances futures. Tout investissement comporte un risque de perte en capital, pouvant être total dans le cas de micro-capitalisations. L'auteur peut détenir une position sur ALTHX. Avant tout investissement, consultez un conseiller financier agréé.<br><br>
 
-  <em>Analyse générée le 25/05/2026 à 13h00 · PROMPT MASTER V5 · Format Forum Boursorama</em>
+  <em>Analyse générée le 25/05/2026 · PROMPT MASTER V6 · Format Forum Boursorama</em>
 </footer>
 
 </div><!-- /.wrap -->
+<div id="lvclock" style="position:fixed;bottom:8px;right:12px;background:rgba(129,140,248,.25);color:#a5b4fc;font-size:10px;padding:3px 8px;border-radius:4px;font-family:'JetBrains Mono',monospace;z-index:9999">⏱ --:--</div>
+<script>
+(function(){
+  function fmt(n){return String(n).padStart(2,'0');}
+  function tick(){
+    var d=new Date();
+    document.getElementById('lvclock').textContent='⏱ '+fmt(d.getHours())+'h'+fmt(d.getMinutes())+' — 25/05/2026';
+  }
+  tick(); setInterval(tick,10000);
+})();
+</script>
 </body>
 </html>
